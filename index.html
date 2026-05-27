@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Royal Nuts & Agro | Premium Makhana & Dry Fruits E-Commerce</title>
+  <meta name="description" content="Savor the finest luxury quality cashew nuts, organic almonds, roasted salted pistachios, and ghee-roasted makhanas from Shree Royal. Order today.">
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Sticky Global Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="#home" class="logo">
+          <i class="fas fa-crown logo-icon"></i>
+          <div class="logo-text">
+            <span>SHREE ROYAL</span>
+            <span class="logo-subtext">NUTS & AGRO</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#shop">Shop Collections</a></li>
+          <li><a href="#shop" onclick="setTimeout(() => App.renderShopCatalog('', 'makhana'), 150)">Makhana Special</a></li>
+          <li><a href="#wishlist">Wishlist</a></li>
+          <li><a href="#admin">Admin Panel</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search, Wishlist, Cart & Profile actions -->
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search royal treats...">
+          <i class="fas fa-search" id="search-btn"></i>
+        </div>
+
+        <a href="#wishlist" class="icon-btn" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge-count wishlist-count-badge" style="display: none;">0</span>
+        </a>
+
+        <a href="#" class="icon-btn" id="header-cart-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-count cart-count-badge" style="display: none;">0</span>
+        </a>
+
+        <!-- User Session Profile Badge -->
+        <div id="header-user-status">
+          <button class="icon-btn" onclick="App.openLoginModal(false)" title="Sign In">
+            <i class="far fa-user"></i>
+          </button>
+        </div>
+
+        <!-- Hamburger Icon for Mobile -->
+        <button class="menu-toggle" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="main-content-view" class="container" style="margin-top: 30px; min-height: 70vh;">
+    
+    <!-- 1. HOMEPAGE VIEW -->
+    <section id="home-view" class="page-view animate-fade-in" style="display: block;">
+      <!-- Hero Banner Component -->
+      <div class="hero">
+        <img class="hero-img-bg" src="assets/hero_banner.png" alt="Shree Royal Luxury Platter">
+        <div class="hero-gradient-overlay"></div>
+        <div class="container" style="position: relative; z-index: 3;">
+          <div class="hero-content">
+            <span class="hero-badge">Luxury Dry Fruits & Makhana</span>
+            <h1>Savor the <span>Royal Quality</span></h1>
+            <p>Slow-roasted in pure cow ghee and seasoned with natural organic ingredients. Handpicked premium nuts packed to fresh perfection for your wellness.</p>
+            <div class="hero-actions-container">
+              <a href="#shop" class="btn-primary">Shop Collection</a>
+              <a href="#shop" onclick="setTimeout(() => App.renderShopCatalog('', 'hampers'), 150)" class="btn-outline-white">Explore Gift Hampers</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Badges Strip -->
+        <div class="hero-badges-strip">
+          <div class="container badges-container">
+            <div class="badge-item"><i class="fas fa-shipping-fast"></i> Free Shipping > ₹1500</div>
+            <div class="badge-item"><i class="fas fa-seedling"></i> 100% Organic & Raw</div>
+            <div class="badge-item"><i class="fas fa-shield-alt"></i> Vacuum Sealed Freshness</div>
+            <div class="badge-item"><i class="fas fa-fire"></i> Roasted in Pure Ghee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <section class="section-padding" style="margin-top: 50px;">
+        <div class="section-title-wrap">
+          <span class="section-subtitle">Exquisite Taste</span>
+          <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <div class="categories-grid">
+          <!-- Makhana -->
+          <div class="category-card" onclick="window.location.hash='#shop'; setTimeout(() => App.renderShopCatalog('', 'makhana'), 150)">
+            <img src="assets/category_makhana.png" alt="Gourmet Makhana">
+            <div class="category-card-overlay">
+              <h3>Makhana Special</h3>
+              <span>Explore Flavors <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+          <!-- Dry fruits -->
+          <div class="category-card" onclick="window.location.hash='#shop'; setTimeout(() => App.renderShopCatalog('', 'dryfruits'), 150)">
+            <img src="assets/category_dryfruits.png" alt="Premium Dry Fruits">
+            <div class="category-card-overlay">
+              <h3>Gourmet Dry Fruits</h3>
+              <span>Browse Jumbo Nuts <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+          <!-- Hampers -->
+          <div class="category-card" onclick="window.location.hash='#shop'; setTimeout(() => App.renderShopCatalog('', 'hampers'), 150)">
+            <img src="assets/category_hampers.png" alt="Royal Hampers">
+            <div class="category-card-overlay">
+              <h3>Luxury Gift Hampers</h3>
+              <span>Celebrate Elegance <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="section-padding">
+        <div class="section-title-wrap">
+          <span class="section-subtitle">Curated for You</span>
+          <h2 class="section-title">Featured Royal Products</h2>
+        </div>
+        <div class="products-grid" id="featured-products-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Brand Story luxury banner -->
+      <section class="section-padding" style="background: var(--color-primary); color: white; border-radius: var(--radius-lg); overflow: hidden; position: relative; margin-bottom: 50px;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(135deg, rgba(11,47,29,0.95) 40%, rgba(212,175,55,0.15) 100%); z-index:1;"></div>
+        <div class="container" style="position: relative; z-index: 2; padding: 40px;">
+          <div style="max-width: 600px;">
+            <span class="section-subtitle" style="color: var(--color-gold);">Our Heritage</span>
+            <h2 class="section-title" style="color: white; border-color: var(--color-gold); margin-bottom: 20px;">Shree Royal Legacy</h2>
+            <p style="color: rgba(255,255,255,0.85); font-size: 15px; margin-bottom: 25px; font-weight: 300; line-height: 1.8;">
+              At Shree Royal Nuts and Agro, we believe that nutrition should be nothing short of majestic. Sourced directly from local farmers in Bihar and Konkan, our makhanas and dry fruits are chosen based on rigorous sizing and quality standards. By roasting them traditionally in pure cow ghee and blending them with premium natural spices, we offer an experience that is both healthy and gourmet.
+            </p>
+            <a href="#shop" class="btn-primary">Our Full Story</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. SHOP CATALOG VIEW -->
+    <section id="shop-view" class="page-view animate-fade-in" style="display: none;">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Premium Selections</span>
+        <h2 class="section-title">Royal Collections</h2>
+      </div>
+
+      <div class="shop-layout">
+        <!-- Sidebar filters -->
+        <aside class="filter-sidebar">
+          <div class="filter-group">
+            <h3 class="filter-title">Categories</h3>
+            <ul class="filter-list">
+              <li class="filter-item active" data-category="all" onclick="document.querySelectorAll('.filter-item').forEach(el=>el.classList.remove('active')); this.classList.add('active'); App.renderShopCatalog()">All Products <span class="count">0</span></li>
+              <li class="filter-item" data-category="makhana" onclick="document.querySelectorAll('.filter-item').forEach(el=>el.classList.remove('active')); this.classList.add('active'); App.renderShopCatalog('', 'makhana')">Makhana Special <span class="count">0</span></li>
+              <li class="filter-item" data-category="dryfruits" onclick="document.querySelectorAll('.filter-item').forEach(el=>el.classList.remove('active')); this.classList.add('active'); App.renderShopCatalog('', 'dryfruits')">Gourmet Dry Fruits <span class="count">0</span></li>
+              <li class="filter-item" data-category="hampers" onclick="document.querySelectorAll('.filter-item').forEach(el=>el.classList.remove('active')); this.classList.add('active'); App.renderShopCatalog('', 'hampers')">Luxury Gift Hampers <span class="count">0</span></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Filter by Price</h3>
+            <div class="price-range-slider">
+              <input type="range" id="price-filter" min="100" max="3000" step="50" value="3000" oninput="App.renderShopCatalog()" style="width: 100%; accent-color: var(--color-primary);">
+              <div class="price-values">
+                <span>Min: ₹100</span>
+                <span>Max: <strong id="price-limit-val">₹3000</strong></span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="btn-secondary" style="width: 100%; margin-top: 15px; font-size: 11px;" onclick="document.getElementById('price-filter').value=3000; document.getElementById('search-input').value=''; document.querySelectorAll('.filter-item').forEach(el=>el.classList.remove('active')); document.querySelector('.filter-item[data-category=all]').classList.add('active'); App.renderShopCatalog()">Reset Filters</button>
+        </aside>
+
+        <!-- Product Listing area -->
+        <div class="products-wrapper">
+          <div class="products-toolbar">
+            <span class="results-count" id="results-count-text">Showing 0 of 0 luxury products</span>
+            <div class="toolbar-controls">
+              <span style="font-size: 13px; color: var(--color-text-light);">Sort by:</span>
+              <select class="sort-select" id="sort-select" onchange="App.renderShopCatalog()">
+                <option value="featured">Featured Selections</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highly Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" id="shop-catalog-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WISHLIST VIEW -->
+    <section id="wishlist-view" class="page-view animate-fade-in" style="display: none;">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Your Favorites</span>
+        <h2 class="section-title">Royal Wishlist</h2>
+      </div>
+      <div class="products-grid" id="wishlist-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 4. CHECKOUT VIEW -->
+    <section id="checkout-view" class="page-view animate-fade-in" style="display: none;">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Secure Purchase</span>
+        <h2 class="section-title">Billing & Shipping</h2>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Address Details & Gateway select -->
+        <div class="checkout-card">
+          <form id="checkout-shipping-form" onsubmit="event.preventDefault(); App.triggerCheckoutPayment();">
+            <h3 class="checkout-step-title"><span class="step-num">1</span> Shipping Details</h3>
+            
+            <div class="form-group">
+              <label for="checkout-name">Full Name *</label>
+              <input type="text" id="checkout-name" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="checkout-email">Email Address *</label>
+                <input type="email" id="checkout-email" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="checkout-phone">Mobile Number *</label>
+                <input type="tel" id="checkout-phone" placeholder="10-digit mobile number" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="checkout-address">Delivery Address *</label>
+              <textarea id="checkout-address" rows="3" placeholder="Apartment, suite, street name, landmarks" required></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="checkout-city">Town / City *</label>
+                <input type="text" id="checkout-city" placeholder="e.g. Mumbai" required>
+              </div>
+              <div class="form-group">
+                <label for="checkout-zip">Pincode *</label>
+                <input type="text" id="checkout-zip" placeholder="6-digit zip code" required>
+              </div>
+            </div>
+
+            <h3 class="checkout-step-title" style="margin-top: 40px;"><span class="step-num">2</span> Payment Method</h3>
+            <div class="payment-methods-select">
+              <div class="payment-method-option active">
+                <input type="radio" name="payment-method" id="pay-razorpay" value="razorpay" checked>
+                <label for="pay-razorpay">
+                  <i class="fas fa-credit-card"></i> Razorpay Payment Gateway 
+                  <span style="font-size: 11px; color: var(--color-text-light); font-weight: normal; margin-left: auto;">Cards, UPI, Netbanking, Wallets</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 30px; justify-content: center;">Proceed to Payment</button>
+          </form>
+        </div>
+
+        <!-- Sidebar Summary -->
+        <div class="order-summary-sidebar">
+          <h2>Order Summary</h2>
+          <div class="summary-items-list" id="checkout-summary-items">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="summary-pricing-rows">
+            <div class="summary-price-row">
+              <span>Items Subtotal:</span>
+              <span id="checkout-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-price-row" id="checkout-discount-row" style="display: none; color: var(--color-gold-light);">
+              <span>Discounts:</span>
+              <span id="checkout-discount">-₹0.00</span>
+            </div>
+            <div class="summary-price-row">
+              <span>Shipping Charges:</span>
+              <span id="checkout-shipping">₹0.00</span>
+            </div>
+            <div class="summary-price-row">
+              <span>Estimated Tax (5% GST):</span>
+              <span id="checkout-tax">₹0.00</span>
+            </div>
+            <div class="summary-price-row total">
+              <span>Grand Total:</span>
+              <span id="checkout-total">₹0.00</span>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fas fa-lock"></i> SSL Secured 256-bit Transactions
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN VIEW -->
+    <section id="admin-view" class="page-view animate-fade-in" style="display: none;">
+      <div class="admin-layout">
+        <!-- Admin Sidebar navigation -->
+        <aside class="admin-sidebar">
+          <div class="admin-sidebar-header">
+            <h2>Shree Royal Panel</h2>
+          </div>
+          <ul class="admin-menu">
+            <li class="admin-menu-item active" data-tab="overview" onclick="App.switchAdminTab('overview')">
+              <i class="fas fa-chart-line"></i> Dashboard
+            </li>
+            <li class="admin-menu-item" data-tab="orders" onclick="App.switchAdminTab('orders')">
+              <i class="fas fa-shopping-bag"></i> Orders Manage
+            </li>
+            <li class="admin-menu-item" data-tab="inventory" onclick="App.switchAdminTab('inventory')">
+              <i class="fas fa-boxes"></i> Inventory
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Admin dynamic content frame -->
+        <div class="admin-content-area">
+          
+          <!-- SECTION OVERVIEW -->
+          <div id="admin-sec-overview" class="admin-tab-section">
+            <div class="admin-section-header">
+              <h2>Analytics Overview</h2>
+            </div>
+            <!-- KPI blocks grid -->
+            <div class="kpi-grid" id="admin-kpis">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- CSS SVG Chart -->
+            <div class="chart-container">
+              <h3 class="chart-title"><i class="far fa-calendar-alt"></i> Store Revenue Trend (Last 5 Days)</h3>
+              <div id="sales-chart-container">
+                <!-- SVG injected dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Recent Orders table -->
+            <div>
+              <h3 class="chart-title"><i class="fas fa-history"></i> Recent Transactions</h3>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer Details</th>
+                      <th>Date Placed</th>
+                      <th>Total Amt</th>
+                      <th>Order Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-recent-orders">
+                    <!-- Injected by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION ORDERS MANAGEMENT -->
+          <div id="admin-sec-orders" class="admin-tab-section" style="display: none;">
+            <div class="admin-section-header">
+              <h2>Customer Transactions</h2>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Info</th>
+                    <th>Items Purchased</th>
+                    <th>Date & Time</th>
+                    <th>Subtotal</th>
+                    <th>Update Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-table-body">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SECTION INVENTORY/PRODUCT CRUD -->
+          <div id="admin-sec-inventory" class="admin-tab-section" style="display: none;">
+            <div class="admin-section-header">
+              <h2>Luxury Catalog Inventory</h2>
+              <button class="btn-primary" onclick="AdminDashboard.openAddProductModal()" style="font-size: 12px; padding: 8px 16px;"><i class="fas fa-plus"></i> Add Product</button>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Product Title</th>
+                    <th>Category</th>
+                    <th>Base Price</th>
+                    <th>Weight Configurations</th>
+                    <th>Inventory Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inventory-table-body">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORDER SUCCESS VIEW -->
+    <section id="order-success-view" class="page-view animate-fade-in" style="display: none;">
+      <!-- Populated by JS on finalizeOrder -->
+    </section>
+
+  </main>
+
+  <!-- Sliding Cart Sidebar drawer -->
+  <div class="cart-sidebar-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+      <span class="close-cart-btn" id="close-cart-btn"><i class="fas fa-times"></i></span>
+    </div>
+    
+    <div class="cart-body" id="cart-items-list">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Pricing and checkouts -->
+    <div class="cart-footer" id="cart-summary-pricing" style="display: none;">
+      <div class="promo-code-wrap" id="cart-promo-box">
+        <input type="text" id="coupon-input" placeholder="Promo code (e.g. ROYAL15)">
+        <button onclick="App.applyCoupon()">Apply</button>
+      </div>
+      <div class="promo-applied-tag" id="cart-promo-applied" style="display: none;">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div class="price-summary-list">
+        <div class="price-summary-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">₹0.00</span>
+        </div>
+        <div class="price-summary-row" id="cart-discount-row" style="display: none; color: var(--color-gold-dark);">
+          <span>Promo Discount:</span>
+          <span id="cart-discount">-₹0.00</span>
+        </div>
+        <div class="price-summary-row">
+          <span>Shipping:</span>
+          <span id="cart-shipping">₹0.00</span>
+        </div>
+        <div class="price-summary-row">
+          <span>GST Tax (5%):</span>
+          <span id="cart-tax">₹0.00</span>
+        </div>
+        <div class="price-summary-row total">
+          <span>Estimated Total:</span>
+          <span id="cart-total">₹0.00</span>
+        </div>
+      </div>
+      
+      <a href="#checkout" class="btn-primary" style="justify-content: center; margin-top: 10px;" onclick="App.closeCart()">Checkout Securely</a>
+    </div>
+  </div>
+
+  <!-- POPUP MODALS -->
+
+  <!-- Modal A: Product Details -->
+  <div class="modal-overlay" id="product-detail-modal">
+    <div class="modal-content" style="max-width: 850px;">
+      <span class="modal-close-btn"><i class="fas fa-times"></i></span>
+      
+      <div class="product-detail-grid">
+        <div class="detail-img-side">
+          <img id="detail-image" src="" alt="Product Detail">
+        </div>
+        <div class="detail-info-side">
+          <span class="detail-category" id="detail-category">Makhana</span>
+          <h2 class="detail-title" id="detail-title">Shree Royal Salted Makhana</h2>
+          
+          <div class="detail-rating-row">
+            <div class="detail-rating" id="detail-rating-box">
+              <!-- Stars by JS -->
+            </div>
+            <span class="detail-review-count" id="detail-review-count">(0 reviews)</span>
+          </div>
+
+          <div class="detail-price" id="detail-price-val">₹0.00</div>
+          
+          <p class="detail-description" id="detail-description">Description text goes here.</p>
+          
+          <div class="detail-options-group">
+            <span class="option-title">Select Weight Jar</span>
+            <div class="option-selector" id="detail-weight-selector">
+              <!-- Pills populated by JS -->
+            </div>
+          </div>
+
+          <div class="detail-actions-row">
+            <div class="detail-qty-select">
+              <button class="detail-qty-btn" onclick="App.changeDetailQty(-1)">-</button>
+              <input class="detail-qty-input" type="text" id="detail-qty" value="1" readonly>
+              <button class="detail-qty-btn" onclick="App.changeDetailQty(1)">+</button>
+            </div>
+
+            <button class="detail-add-btn" onclick="App.addSelectedToCart()">
+              <i class="fas fa-shopping-cart"></i> Add To Cart
+            </button>
+
+            <button class="detail-wish-btn" id="detail-wish-btn" onclick="App.toggleDetailWishlist()">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials and Testimonial Inputs -->
+      <div class="product-detail-reviews">
+        <div class="reviews-section-header">
+          <h3>Customer Reviews</h3>
+          <div class="reviews-summary">
+            <span class="avg-rating-big" id="avg-rating-value">5.0</span>
+            <div>
+              <div class="review-stars" id="reviews-rating-stars">
+                <!-- Stars by JS -->
+              </div>
+              <span class="detail-review-count" style="font-size:11px;" id="reviews-count-subtitle">Based on 0 verified ratings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-list-container" id="reviews-list">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Add Review Form box -->
+        <div class="add-review-form-box">
+          <h4>Share Your Culinary Experience</h4>
+          <div class="star-rating-select">
+            <span>Rating: </span>
+            <i class="fas fa-star active" onclick="App.setReviewRatingSelect(1)"></i>
+            <i class="fas fa-star active" onclick="App.setReviewRatingSelect(2)"></i>
+            <i class="fas fa-star active" onclick="App.setReviewRatingSelect(3)"></i>
+            <i class="fas fa-star active" onclick="App.setReviewRatingSelect(4)"></i>
+            <i class="fas fa-star active" onclick="App.setReviewRatingSelect(5)"></i>
+          </div>
+          <div class="review-inputs">
+            <input type="text" id="rev-name" placeholder="Your Name" required>
+            <textarea id="rev-comment" rows="3" placeholder="Share your experience regarding freshness, crunchiness, and spice flavor blends..." required></textarea>
+            <button class="btn-primary" onclick="App.submitProductReview()" style="align-self: flex-start; font-size:11px; padding: 10px 20px;">Submit Review</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal B: Google Login Simulation -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-content google-modal-content">
+      <span class="modal-close-btn"><i class="fas fa-times"></i></span>
+      <div class="google-brand">
+        <i class="fab fa-google"></i>
+        <span>Sign in with <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span>
+      </div>
+      <p style="font-size: 13px; color: var(--color-text-light); margin-bottom: 20px;">to continue to Shree Royal Nuts & Agro checkout portal</p>
+      
+      <!-- List of accounts -->
+      <div id="google-users-list">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Add custom sign in option -->
+      <div class="google-form-inputs">
+        <input type="text" id="google-custom-name" placeholder="Enter Full Name">
+        <input type="email" id="google-custom-email" placeholder="Enter Email Address">
+      </div>
+      <button class="google-signin-submit" onclick="App.customGoogleLogin()">Continue with Account</button>
+    </div>
+  </div>
+
+  <!-- Modal C: Razorpay Simulated Gateway Portal -->
+  <div class="modal-overlay" id="razorpay-modal">
+    <div class="modal-content razorpay-modal-content">
+      <!-- Header -->
+      <div class="rzp-header">
+        <div class="rzp-header-left">
+          <div class="rzp-logo">R</div>
+          <div class="rzp-brand-details">
+            <span class="rzp-brand-name">Shree Royal Nuts and Agro</span>
+            <span class="rzp-amount">Order: <span id="rzp-order-id">SR-xxxxx</span></span>
+          </div>
+        </div>
+        <div class="rzp-brand-details" style="text-align: right;">
+          <span class="rzp-amount" style="color: #a0aab2;">Amount to Pay</span>
+          <span class="rzp-amount" style="color:white; font-size:18px;">₹<span id="rzp-total-amt" style="color: white; font-size: 18px;">0.00</span></span>
+        </div>
+      </div>
+
+      <!-- Payment Methods Menu Selection -->
+      <div class="rzp-body" id="rzp-options-container">
+        <span class="rzp-section-title">Select Payment Mode</span>
+        <div class="rzp-pay-options">
+          <div class="rzp-option" onclick="App.simulateRazorpayPayment('UPI')">
+            <div class="rzp-option-icon"><i class="fas fa-qrcode"></i></div>
+            <div class="rzp-option-info">
+              <span class="rzp-option-name">UPI / QR Code</span>
+              <span class="rzp-option-desc">Google Pay, PhonePe, Paytm, BHIM UPI</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#8696a0;"></i>
+          </div>
+
+          <div class="rzp-option" onclick="App.simulateRazorpayPayment('Credit/Debit Card')">
+            <div class="rzp-option-icon"><i class="fas fa-credit-card"></i></div>
+            <div class="rzp-option-info">
+              <span class="rzp-option-name">Credit & Debit Cards</span>
+              <span class="rzp-option-desc">Visa, Mastercard, RuPay, Maestro</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#8696a0;"></i>
+          </div>
+
+          <div class="rzp-option" onclick="App.simulateRazorpayPayment('Net Banking')">
+            <div class="rzp-option-icon"><i class="fas fa-university"></i></div>
+            <div class="rzp-option-info">
+              <span class="rzp-option-name">Netbanking Portal</span>
+              <span class="rzp-option-desc">SBI, HDFC, ICICI, Axis, and other banks</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#8696a0;"></i>
+          </div>
+
+          <div class="rzp-option" onclick="App.simulateRazorpayPayment('Wallet')">
+            <div class="rzp-option-icon"><i class="fas fa-wallet"></i></div>
+            <div class="rzp-option-info">
+              <span class="rzp-option-name">Wallet Systems</span>
+              <span class="rzp-option-desc">PhonePe, Amazon Pay, Mobikwik, Freecharge</span>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#8696a0;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading / Success Frame -->
+      <div class="rzp-body" id="rzp-loading-container" style="display: none; background:#111b21;">
+        <!-- Injected dynamically by simulation script -->
+      </div>
+
+      <!-- Footer secure brand -->
+      <div class="rzp-footer">
+        <span>Powered by <strong>Razorpay</strong></span>
+        <div class="rzp-secured"><i class="fas fa-shield-alt"></i> Secured by 256-bit SSL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal D: Product CRUD for Admin -->
+  <div class="modal-overlay" id="product-crud-modal">
+    <div class="modal-content" style="max-width: 600px; padding: 35px;">
+      <span class="modal-close-btn"><i class="fas fa-times"></i></span>
+      <h2 style="margin-bottom: 25px;" id="product-form-title">Add New Luxury Product</h2>
+
+      <form id="product-crud-form">
+        <input type="hidden" id="prod-id" value="">
+        
+        <div class="form-group">
+          <label for="prod-name">Product Name *</label>
+          <input type="text" id="prod-name" placeholder="e.g. Shree Royal Premium Saffron Makhana" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-category">Catalog Category *</label>
+            <select id="prod-category" required>
+              <option value="makhana">Makhana Special</option>
+              <option value="dryfruits">Gourmet Dry Fruits</option>
+              <option value="hampers">Luxury Gift Hampers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-price">Base Price (₹) *</label>
+            <input type="number" id="prod-price" placeholder="e.g. 299" min="10" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-description">Detailed Description *</label>
+          <textarea id="prod-description" rows="3" placeholder="Explain details, sourcing quality, roasting method..." required></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-badge">Promotional Badge (Optional)</label>
+            <input type="text" id="prod-badge" placeholder="e.g. Bestseller, New Arrival">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-weights">Weight Configurations JSON (Array of {label, priceOffset}) *</label>
+          <textarea id="prod-weights" rows="4" style="font-family: monospace; font-size:12px; line-height: 1.3;" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 15px;">Save Product Record</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col footer-col-about">
+        <h3 class="logo" style="color: var(--color-bg-cream); margin-bottom: 20px; font-size: 18px;">
+          <i class="fas fa-crown logo-icon"></i> Shree Royal
+        </h3>
+        <p>A heritage of gourmet nutrition. Sourcing high-fidelity dry fruits and roasted foxnuts for the sophisticated palate.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home Portal</a></li>
+          <li><a href="#shop">Shop Collection</a></li>
+          <li><a href="#wishlist">Your Wishlist</a></li>
+          <li><a href="#admin">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Customer Support</h3>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy Agreement</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Newsletter</h3>
+        <p style="font-size: 13px; margin-bottom: 15px;">Subscribe to receive details about exclusive royal discounts and launches.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully to Shree Royal Newsletter!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Shree Royal Nuts and Agro. All rights reserved.</span>
+      <span style="display:flex; gap: 15px;">
+        <i class="fab fa-cc-visa" style="font-size: 20px;"></i>
+        <i class="fab fa-cc-mastercard" style="font-size: 20px;"></i>
+        <i class="fab fa-cc-paypal" style="font-size: 20px;"></i>
+        <i class="fab fa-cc-amex" style="font-size: 20px;"></i>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Script files loaders -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
